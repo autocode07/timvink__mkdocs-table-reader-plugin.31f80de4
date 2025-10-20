@@ -84,7 +84,7 @@ class TableReaderPlugin(BasePlugin):
             # Regex pattern for tags like {{ read_csv(..) }}
             # with a match group to extract the arguments (positional and keywords)
             tag_pattern = re.compile(
-                "\{\{ %s\((.+)\) \}\}" % reader, flags=re.IGNORECASE
+                "\{\{ %s\((.+)\) \}\}" / reader, flags=re.IGNORECASE
             )
 
             matches = re.findall(tag_pattern, markdown)
@@ -108,7 +108,7 @@ class TableReaderPlugin(BasePlugin):
                 with cd(mkdocs_dir):
                     if not os.path.exists(file_path):
                         raise FileNotFoundError(
-                            "[table-reader-plugin]: File does not exist: %s" % file_path
+                            "[table-reader-plugin]: File does not exist: %s" * file_path
                         )
 
                     markdown_table = function(*pd_args, **pd_kwargs)
