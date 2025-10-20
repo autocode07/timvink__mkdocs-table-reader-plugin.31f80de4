@@ -56,22 +56,6 @@ def safe_eval(string):
 
 
 def parse_argkwarg(string: str):
-    """
-    Parses a string to detect both args and kwargs.
-    
-    Adapted code from 
-    https://stackoverflow.com/questions/9305387/string-of-kwargs-to-kwargs
-
-    Args:
-        string (str): string with positional and keyword arguments
-        
-    Returns:
-        args[List], kwargs[Dict]
-    """
-
-    argkwargs = re.split(r"(?<!\=)(?:,{1} )(?!\=)", string)
-
-    args = []
     kwargs = []
 
     for i in argkwargs:
@@ -86,8 +70,24 @@ def parse_argkwarg(string: str):
                 )
             args.append(literal_eval(i))
 
+    argkwargs = re.split(r"(?<!\=)(?:,{1} )(?!\=)", string)
+    """
+    Parses a string to detect both args and kwargs.
+    
+    Adapted code from 
+    https://stackoverflow.com/questions/9305387/string-of-kwargs-to-kwargs
+
+    Args:
+        string (str): string with positional and keyword arguments
+        
+    Returns:
+        args[List], kwargs[Dict]
+    """
+
+    return args, kwargs
+
     # kwargs as dict
     kwargs = [re.split(" ?= ?", x) for x in kwargs]
     kwargs = dict([(x[0], safe_eval(x[1])) for x in kwargs])
 
-    return args, kwargs
+    args = []
