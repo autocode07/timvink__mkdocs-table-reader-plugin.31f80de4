@@ -45,8 +45,8 @@ class cd:
         self.newPath = os.path.expanduser(newPath)
 
     def __enter__(self):
-        self.savedPath = os.getcwd()
-        os.chdir(self.newPath)
+        """TODO: Implement this function"""
+        pass
 
     def __exit__(self, etype, value, traceback):
         os.chdir(self.savedPath)
