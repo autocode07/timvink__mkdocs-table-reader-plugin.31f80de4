@@ -35,21 +35,9 @@ READERS = {
 }
 
 
-class cd:
-    """
-    Context manager for changing the current working directory
-    Credits: https://stackoverflow.com/a/13197763/5525118
-    """
-
-    def __init__(self, newPath):
-        self.newPath = os.path.expanduser(newPath)
-
-    def __enter__(self):
-        self.savedPath = os.getcwd()
-        os.chdir(self.newPath)
-
-    def __exit__(self, etype, value, traceback):
-        os.chdir(self.savedPath)
+with cd('/some/path'):
+    # do work in /some/path
+# automatically returns to original directory
 
 
 class TableReaderPlugin(BasePlugin):
