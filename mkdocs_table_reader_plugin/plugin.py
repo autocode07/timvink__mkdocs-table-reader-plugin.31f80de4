@@ -88,31 +88,5 @@ class TableReaderPlugin(BasePlugin):
             )
 
             matches = re.findall(tag_pattern, markdown)
-            for result in matches:
-
-                # Safely parse the arguments
-                pd_args, pd_kwargs = parse_argkwarg(result)
-
-                # Make sure the path is relative to "data_path"
-                if len(pd_args) > 0:
-                    pd_args[0] = os.path.join(self.config.get("data_path"), pd_args[0])
-                    file_path = pd_args[0]
-
-                if pd_kwargs.get("filepath_or_buffer"):
-                    file_path = pd_kwargs["filepath_or_buffer"]
-                    file_path = os.path.join(self.config.get("data_path"), file_path)
-                    pd_kwargs["filepath_or_buffer"] = file_path
-
-                # Insert markdown table
-                # By replacing first occurance of the regex pattern
-                with cd(mkdocs_dir):
-                    if not os.path.exists(file_path):
-                        raise FileNotFoundError(
-                            "[table-reader-plugin]: File does not exist: %s" % file_path
-                        )
-
-                    markdown_table = function(*pd_args, **pd_kwargs)
-
-                markdown = tag_pattern.sub(markdown_table, markdown, count=1)
 
         return markdown
