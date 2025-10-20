@@ -74,18 +74,6 @@ def parse_argkwarg(string: str):
     args = []
     kwargs = []
 
-    for i in argkwargs:
-        i = i.strip()
-        if "=" in i:
-            kwargs.append(i)
-        else:
-            if len(kwargs) != 0:
-                raise AssertionError(
-                    "[table-reader-plugin] Make sure the python in your reader tag is correct: Positional arguments follow keyword arguments in '%s'"
-                    % string
-                )
-            args.append(literal_eval(i))
-
     # kwargs as dict
     kwargs = [re.split(" ?= ?", x) for x in kwargs]
     kwargs = dict([(x[0], safe_eval(x[1])) for x in kwargs])
