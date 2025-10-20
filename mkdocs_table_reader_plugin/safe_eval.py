@@ -33,26 +33,28 @@ from ast import literal_eval
 
 
 def safe_eval(string):
-    """
-    A downside of literal_eval() is that is cannot parse
-    special characters like newlines (\r\t or \n).
-    
-    We need this because pandas.read_csv() accepts 
-    a parameter 'sep' that could contain all sorts of regex.
-
-    Args:
-        string (str): string to parse to literal python
-
-    Returns:
-        str: The parsed literal python structure 
-    """
-    if "\n" in string or "\\" in string or "\r" in string:
-        # remove quotes
-        string = string.replace("'", "")
-        string = string.replace('"', "")
-        return string
-    else:
+    "\n    A downside of literal_eval() is that is cannot parse\n    special characters like newlines (\r\t or \n).\n    \n    We need this because pandas.read_csv() accepts \n    a parameter 'sep' that could contain all sorts of regex.\n\n    Args:\n        string (str): string to parse to literal python\n\n    Returns:\n        str: The parsed literal python structure \n    "
+    try:
+        # First try literal_eval directly
         return literal_eval(string)
+    except (ValueError, SyntaxError):
+        # If literal_eval fails, check if it's a quoted string with escape sequences
+        string = string.strip()
+        if (string.startswith('"') and string.endswith('"')) or (string.startswith("'") and string.endswith("'")):
+            try:
+                # Remove quotes and decode escape sequences
+                quote_char = string[0]
+                inner_string = string[1:-1]
+                # Use encode/decode to handle escape sequences
+                decoded = inner_string.encode().decode('unicode_escape')
+                return decoded
+            except:
+                # If decoding fails, return the string without quotes
+                return string[1:-1]
+        else:
+            # For non-quoted strings, try literal_eval on the original
+            # If it's not a literal, return as-is
+            return string
 
 
 def parse_argkwarg(string: str):
