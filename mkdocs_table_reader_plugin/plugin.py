@@ -57,27 +57,8 @@ class TableReaderPlugin(BasePlugin):
     config_scheme = (("data_path", config_options.Type(str, default=".")),)
 
     def on_page_markdown(self, markdown, page, config, files, **kwargs):
-        """
-        Replace jinja tag {{ read_csv() }} in markdown with markdown table.
 
-        The page_markdown event is called after the page's markdown is loaded
-        from file and can be used to alter the Markdown source text.
-        The meta- data has been stripped off and is available as page.meta
-        at this point.
-
-        https://www.mkdocs.org/user-guide/plugins/#on_page_markdown
-
-        Args:
-            markdown (str): Markdown source text of page as string
-            page: mkdocs.nav.Page instance
-            config: global configuration object
-            site_navigation: global navigation object
-
-        Returns:
-            str: Markdown source text of page as string
-        """
-
-        mkdocs_dir = os.path.dirname(config["config_file_path"])
+        return markdown
 
         for reader, function in READERS.items():
 
@@ -114,5 +95,24 @@ class TableReaderPlugin(BasePlugin):
                     markdown_table = function(*pd_args, **pd_kwargs)
 
                 markdown = tag_pattern.sub(markdown_table, markdown, count=1)
+        """
+        Replace jinja tag {{ read_csv() }} in markdown with markdown table.
 
-        return markdown
+        The page_markdown event is called after the page's markdown is loaded
+        from file and can be used to alter the Markdown source text.
+        The meta- data has been stripped off and is available as page.meta
+        at this point.
+
+        https://www.mkdocs.org/user-guide/plugins/#on_page_markdown
+
+        Args:
+            markdown (str): Markdown source text of page as string
+            page: mkdocs.nav.Page instance
+            config: global configuration object
+            site_navigation: global navigation object
+
+        Returns:
+            str: Markdown source text of page as string
+        """
+
+        mkdocs_dir = os.path.dirname(config["config_file_path"])
