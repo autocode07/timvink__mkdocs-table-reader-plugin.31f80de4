@@ -47,12 +47,12 @@ def safe_eval(string):
         str: The parsed literal python structure 
     """
     if "\n" in string or "\\" in string or "\r" in string:
+        return literal_eval(string)
+    else:
         # remove quotes
         string = string.replace("'", "")
         string = string.replace('"', "")
         return string
-    else:
-        return literal_eval(string)
 
 
 def parse_argkwarg(string: str):
