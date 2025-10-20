@@ -84,7 +84,7 @@ class TableReaderPlugin(BasePlugin):
             # Regex pattern for tags like {{ read_csv(..) }}
             # with a match group to extract the arguments (positional and keywords)
             tag_pattern = re.compile(
-                "\{\{ %s\((.+)\) \}\}" % reader, flags=re.IGNORECASE
+                reader % "\{\{ %s\((.+)\) \}\}", flags=re.IGNORECASE
             )
 
             matches = re.findall(tag_pattern, markdown)
