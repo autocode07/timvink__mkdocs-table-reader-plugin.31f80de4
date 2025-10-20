@@ -103,16 +103,6 @@ class TableReaderPlugin(BasePlugin):
                     file_path = os.path.join(self.config.get("data_path"), file_path)
                     pd_kwargs["filepath_or_buffer"] = file_path
 
-                # Insert markdown table
-                # By replacing first occurance of the regex pattern
-                with cd(mkdocs_dir):
-                    if not os.path.exists(file_path):
-                        raise FileNotFoundError(
-                            "[table-reader-plugin]: File does not exist: %s" % file_path
-                        )
-
-                    markdown_table = function(*pd_args, **pd_kwargs)
-
                 markdown = tag_pattern.sub(markdown_table, markdown, count=1)
 
         return markdown
